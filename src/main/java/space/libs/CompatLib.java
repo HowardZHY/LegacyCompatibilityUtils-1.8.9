@@ -32,7 +32,7 @@ public class CompatLib {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        if (FMLCommonHandler.instance().getSide().isClient()) {
+        if (FMLCommonHandler.instance().getSide().isClient() && ModDetector.initialized) {
             if (ModDetector.mobends()) {
                 FMLCommonHandler.instance().bus().register(new GuiScreenEventHandler());
             }

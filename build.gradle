@@ -200,3 +200,20 @@ sourceSets {
         compileClasspath += dummy.output
     }
 }
+
+task copyCompatLibFor1122(type: Jar) {
+    archiveName = "CompatLib-1.12.2.jar"
+    destinationDir = file("$buildDir/libs")
+    from zipTree(file("$buildDir/libs/CompatLib-1.8.9.jar"))
+    exclude "bspkrs/**", "com/**", "net/**", "space/libs/mixins/**", "legacydeobf.srg"
+    manifest {
+        attributes(
+            "FMLAT": "compatlib_at.cfg",
+            "FMLCorePlugin": "space.libs.clean.CompatLibCoreClean",
+            "FMLCorePluginContainsFMLMod": "true",
+            "ForceLoadAsMod": "true",
+            "MixinConfigs": "mixins.compatlib.clean.json",
+            "Manifest-Version": 1.0
+        )
+    }
+}
