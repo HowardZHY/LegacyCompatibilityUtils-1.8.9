@@ -18,9 +18,13 @@ A Relocated https://github.com/FabricCompatibilityLayers/CursedMixinExtensions
 
 https://github.com/jhalterman/typetools
 
+## 1.12.2 Version
+
+A 1.12.2 version with only Forge version check bypassed is provided. It's built by a custom Gradle task and mostly for private use.
+
 # Notice
 
-If anyone is interested at making another runtime deobf remapper, feel free to open topic in Discussion.
+If anyone is interested at improving runtime deobf remapper, feel free to open topic in Discussion.
 
 Submit an issue if you met incompatibilities.
 
