@@ -7,9 +7,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import space.libs.util.ModDetector;
 import space.libs.util.cursedmixinextensions.CursedMixinExtensions;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class CompatLibLateMixinPlugin implements IMixinConfigPlugin, ICoreUtils {

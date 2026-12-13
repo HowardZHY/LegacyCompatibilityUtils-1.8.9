@@ -209,7 +209,7 @@ task copyCompatLibFor1122(type: Jar) {
     manifest {
         attributes(
             "FMLAT": "compatlib_at.cfg",
-            "FMLCorePlugin": "space.libs.clean.CompatLibCoreClean",
+            "FMLCorePlugin": "space.libs.clean.core.CompatLibCoreClean",
             "FMLCorePluginContainsFMLMod": "true",
             "ForceLoadAsMod": "true",
             "MixinConfigs": "mixins.compatlib.clean.json",

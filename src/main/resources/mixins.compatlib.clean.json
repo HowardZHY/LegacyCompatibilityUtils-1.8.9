@@ -3,7 +3,7 @@
   "minVersion": "0.7",
   "package": "space.libs.clean.mixins",
   "refmap": "mixins.compatlib.refmap.json",
-  "plugin": "space.libs.clean.CompatLibMixinPluginClean",
+  "plugin": "space.libs.clean.core.CompatLibMixinPluginClean",
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_8",
   "client": [

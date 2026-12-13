@@ -1,16 +1,16 @@
-package space.libs.clean;
+package space.libs.clean.core;
 
+import net.minecraftforge.fml.common.Loader;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import space.libs.util.cursedmixinextensions.CursedMixinExtensions;
 
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
-public class CompatLibMixinPluginClean implements IMixinConfigPlugin {
+public class CompatLibLateMixinPluginClean implements IMixinConfigPlugin {
 
     @Override
-    public void onLoad(String mixinPackage) {
+    public void onLoad(String s) {
 
     }
 
@@ -25,11 +25,19 @@ public class CompatLibMixinPluginClean implements IMixinConfigPlugin {
     }
 
     @Override
-    public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}
+    public void acceptTargets(Set<String> set, Set<String> set1) {
+
+    }
 
     @Override
     public List<String> getMixins() {
-        return null;
+        List<String> mixins = new ArrayList<>();
+        if (Loader.isModLoaded("srparasites")) {
+            if (ModDetectorClean.CCC) {
+                mixins.add("srp.MixinEntityLodo");
+            }
+        }
+        return mixins;
     }
 
     @Override

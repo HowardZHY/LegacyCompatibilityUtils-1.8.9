@@ -1,4 +1,4 @@
-package space.libs.clean;
+package space.libs.clean.core;
 
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import org.spongepowered.asm.mixin.Mixins;
@@ -20,6 +20,7 @@ public class CompatLibCoreClean implements IFMLLoadingPlugin, ICoreUtils {
 
     @Override
     public String[] getASMTransformerClass() {
+        ModDetectorClean.init();
         Mixins.addConfiguration("mixins.compatlib.clean.json");
         return new String[0];
     }

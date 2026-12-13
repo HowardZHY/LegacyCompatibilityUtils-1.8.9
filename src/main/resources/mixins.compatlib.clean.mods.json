@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.7",
+  "package": "space.libs.clean.mixins.mods",
+  "refmap": "mixins.compatlib.refmap.json",
+  "plugin": "space.libs.clean.core.CompatLibLateMixinPluginClean",
+  "target": "@env(DEFAULT)",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+  ],
+  "mixins": [
+  ]
+}
