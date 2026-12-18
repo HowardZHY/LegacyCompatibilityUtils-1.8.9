@@ -37,6 +37,11 @@ public class CompatLibLateMixinPluginClean implements IMixinConfigPlugin {
                 mixins.add("srp.MixinEntityLodo");
             }
         }
+        if (Loader.isModLoaded("toomanyitems")) {
+            mixins.add("ii.MixinTMIArea");
+            mixins.add("ii.MixinTMIController");
+            mixins.add("ii.MixinTMIDrawing");
+        }
         return mixins;
     }
 
