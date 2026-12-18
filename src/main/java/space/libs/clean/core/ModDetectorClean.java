@@ -8,6 +8,8 @@ public class ModDetectorClean implements ICoreUtils {
 
     public static boolean CCC = false;
 
+    public static boolean Nothirium = false;
+
     public static ModDetectorClean INSTANCE;
 
     public ModDetectorClean() {}
@@ -18,6 +20,7 @@ public class ModDetectorClean implements ICoreUtils {
         }
         INSTANCE = new ModDetectorClean();
         CCC = getCoreMod("com.maidnarch.srpcalamity.SRPCalamityFMLPlugin", false);
+        Nothirium = getCoreMod("meldexun.nothirium.mc.asm.NothiriumPlugin", false);
         initialized = true;
     }
 

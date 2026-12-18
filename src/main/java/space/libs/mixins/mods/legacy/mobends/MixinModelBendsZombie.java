@@ -6,7 +6,6 @@ import net.gobbob.mobends.client.model.entity.ModelBendsZombie;
 import net.gobbob.mobends.data.Data_Zombie;
 import net.gobbob.mobends.pack.BendsPack;
 import net.gobbob.mobends.pack.BendsVar;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
@@ -15,11 +14,12 @@ import org.apache.logging.log4j.LogManager;
 import org.lwjgl.util.vector.Vector3f;
 import org.spongepowered.asm.mixin.*;
 import space.libs.event.GuiScreenEventHandler;
+import space.libs.util.client.IClientUtils;
 
 @SuppressWarnings("all")
 @Pseudo
 @Mixin(value = ModelBendsZombie.class, remap = false)
-public abstract class MixinModelBendsZombie extends ModelBiped {
+public abstract class MixinModelBendsZombie extends ModelBiped implements IClientUtils {
 
     @Dynamic
     @Shadow(remap = false)
@@ -32,7 +32,7 @@ public abstract class MixinModelBendsZombie extends ModelBiped {
     @Dynamic
     @Overwrite(remap = false)
     public void func_78087_a(float argSwingTime, float argSwingAmount, float argArmSway, float argHeadY, float argHeadX, float argNr6, Entity argEntity) {
-        if (Minecraft.getMinecraft().theWorld == null) return;
+        if (MC.theWorld == null) return;
         ModelBendsZombie This = (ModelBendsZombie) (Object) this;
         Data_Zombie data = Data_Zombie.get(argEntity.getEntityId());
         This.armSwing = argSwingTime;
@@ -77,19 +77,20 @@ public abstract class MixinModelBendsZombie extends ModelBiped {
                 aEntity.get("walk").animate(zombie, this, data);
                 BendsPack.animate(This,"zombie","walk");
             }
-            ((ModelRendererBends) this.bipedHead).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedHeadwear).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedBody).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedLeftArm).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedRightArm).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedLeftLeg).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedRightLeg).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedLeftForeArm).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedRightForeArm).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedLeftForeLeg).update(data.ticksPerFrame);
-            ((ModelRendererBends) this.bipedRightForeLeg).update(data.ticksPerFrame);
-            This.renderOffset.update(data.ticksPerFrame);
-            This.renderRotation.update(data.ticksPerFrame);
+            float ticksPerFrame = data.ticksPerFrame;
+            ((ModelRendererBends) this.bipedHead).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedHeadwear).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedBody).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedLeftArm).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedRightArm).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedLeftLeg).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedRightLeg).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedLeftForeArm).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedRightForeArm).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedLeftForeLeg).update(ticksPerFrame);
+            ((ModelRendererBends) this.bipedRightForeLeg).update(ticksPerFrame);
+            This.renderOffset.update(ticksPerFrame);
+            This.renderRotation.update(ticksPerFrame);
             data.updatedThisFrame = true;
         }
         data.syncModelInfo(This);

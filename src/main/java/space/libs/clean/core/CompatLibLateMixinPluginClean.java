@@ -1,8 +1,10 @@
 package space.libs.clean.core;
 
 import net.minecraftforge.fml.common.Loader;
+import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+import space.libs.core.CompatLibMixinPlugin;
 import space.libs.util.cursedmixinextensions.CursedMixinExtensions;
 
 import java.util.*;
@@ -37,10 +39,15 @@ public class CompatLibLateMixinPluginClean implements IMixinConfigPlugin {
                 mixins.add("srp.MixinEntityLodo");
             }
         }
-        if (Loader.isModLoaded("toomanyitems")) {
-            mixins.add("ii.MixinTMIArea");
-            mixins.add("ii.MixinTMIController");
-            mixins.add("ii.MixinTMIDrawing");
+        if (CompatLibMixinPlugin.SIDE == MixinEnvironment.Side.CLIENT) {
+            if (ModDetectorClean.Nothirium) {
+                mixins.add("no.MixinFogUtil");
+            }
+            if (Loader.isModLoaded("toomanyitems")) {
+                mixins.add("ii.MixinTMIArea");
+                mixins.add("ii.MixinTMIController");
+                mixins.add("ii.MixinTMIDrawing");
+            }
         }
         return mixins;
     }

@@ -6,6 +6,7 @@ import zone.rong.mixinbooter.ILateMixinLoader;
 import java.util.Collections;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class CompatLibLateMixinClean implements ILateMixinLoader, ICoreUtils {
 
     public CompatLibLateMixinClean() {

@@ -11,14 +11,13 @@ import net.minecraft.client.resources.model.IBakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.*;
+import space.libs.util.client.IClientUtils;
 
 @SuppressWarnings("all")
 @Pseudo
 @Mixin(value = SpawnerRenderer.class, remap = false)
-public class MixinSpawnerRenderer {
+public class MixinSpawnerRenderer implements IClientUtils {
 
     private boolean bossHasColorModifier;
 
@@ -28,7 +27,7 @@ public class MixinSpawnerRenderer {
      */
     @Overwrite
     public void renderItem(ItemStack stack) {
-        Minecraft mc = Minecraft.getMinecraft();
+        Minecraft mc = IClientUtils.MC;
         World world = mc.theWorld;
         IBakedModel baseModel = mc.getRenderItem().getItemModelMesher().getModelManager().getModel(new ModelResourceLocation("mob_spawner"));
         GlStateManager.pushMatrix();

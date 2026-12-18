@@ -1,5 +1,6 @@
 package space.libs.clean.core;
 
+import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import space.libs.util.cursedmixinextensions.CursedMixinExtensions;
@@ -7,6 +8,8 @@ import space.libs.util.cursedmixinextensions.CursedMixinExtensions;
 import java.util.*;
 
 public class CompatLibMixinPluginClean implements IMixinConfigPlugin {
+
+    public static final MixinEnvironment.Side SIDE = MixinEnvironment.getCurrentEnvironment().getSide();
 
     @Override
     public void onLoad(String mixinPackage) {

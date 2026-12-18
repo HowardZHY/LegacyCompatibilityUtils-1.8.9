@@ -1,8 +1,6 @@
 package space.libs.mixins.mods.qol.of;
 
-import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.model.ModelBoat;
-import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.client.model.*;
 import org.spongepowered.asm.mixin.*;
 
 @Pseudo

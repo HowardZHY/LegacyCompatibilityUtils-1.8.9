@@ -3,7 +3,6 @@ package space.libs.util.client;
 import com.google.common.collect.BiMap;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
@@ -23,9 +22,7 @@ import java.util.List;
 
 @SuppressWarnings("unused")
 @SideOnly(Side.CLIENT)
-public abstract class ClientUtils {
-
-    public static final Minecraft MC = Minecraft.getMinecraft();
+public abstract class ClientUtils implements IClientUtils {
 
     public static VertexFormat POS_TEX_CO_LM_NO = new VertexFormat();
 

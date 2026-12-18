@@ -6,17 +6,15 @@ package space.libs.mixins.mods.legacy.civ;
 
 import alexiil.mods.civ.api.tech.TechTree.*;
 import alexiil.mods.civ.gui.GuiTechTree;
-import net.minecraft.client.Minecraft;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.*;
+import space.libs.util.client.IClientUtils;
 
 import java.util.*;
 
 @SuppressWarnings("all")
 @Pseudo
 @Mixin(value = GuiTechTree.class, remap = false)
-public abstract class MixinGuiTechTree {
+public abstract class MixinGuiTechTree implements IClientUtils {
 
     /**
      * @author HowardZHY
@@ -24,7 +22,7 @@ public abstract class MixinGuiTechTree {
      */
     @Overwrite
     private void populateTechMap(List<List<Tech>> techList, Map<Tech, Integer> tempMap) {
-        Minecraft.getMinecraft().mouseHelper.ungrabMouseCursor();
+        MC.mouseHelper.ungrabMouseCursor();
         boolean isDirty = true;
         int ttl = 1000;
         while (isDirty && ttl > 0) {

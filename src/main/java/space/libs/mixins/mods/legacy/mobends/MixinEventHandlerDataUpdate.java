@@ -3,7 +3,6 @@ package space.libs.mixins.mods.legacy.mobends;
 import net.gobbob.mobends.data.*;
 import net.gobbob.mobends.event.EventHandler_DataUpdate;
 import net.gobbob.mobends.util.BendsLogger;
-import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.lwjgl.util.vector.Vector3f;
@@ -12,20 +11,19 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import space.libs.util.client.IClientUtils;
 import space.libs.util.cursedmixinextensions.annotations.Public;
 
 @SuppressWarnings("all")
 @Pseudo
 @Mixin(value = EventHandler_DataUpdate.class, remap = false)
-public abstract class MixinEventHandlerDataUpdate {
+public abstract class MixinEventHandlerDataUpdate implements IClientUtils {
 
     @Public
     private static float lastNotedRenderTick = 0.0f;
 
     @Public
     private static float lastNotedClientTick = 0.0f;
-
-    private static Minecraft mc;
 
     /**
      * @author HowardZHY
@@ -40,13 +38,12 @@ public abstract class MixinEventHandlerDataUpdate {
     }
 
     public void ClientTick(TickEvent.ClientTickEvent event) {
-        mc = Minecraft.getMinecraft();
-        if (mc.theWorld == null) {
+        if (MC.theWorld == null) {
             return;
         }
         for (int i = 0; i < Data_Player.dataList.size(); i++) {
             Data_Player data = Data_Player.dataList.get(i);
-            Entity entity = mc.theWorld.getEntityByID(data.entityID);
+            Entity entity = MC.theWorld.getEntityByID(data.entityID);
             if (entity != null) {
                 if (!data.entityType.equalsIgnoreCase(entity.getName())) {
                     Data_Player.dataList.remove(data);
@@ -68,7 +65,7 @@ public abstract class MixinEventHandlerDataUpdate {
         }
         for (int j = 0; j < Data_Zombie.dataList.size(); j++) {
             Data_Zombie data = Data_Zombie.dataList.get(j);
-            Entity entity = mc.theWorld.getEntityByID(data.entityID);
+            Entity entity = MC.theWorld.getEntityByID(data.entityID);
             if (entity != null) {
                 if (!data.entityType.equalsIgnoreCase(entity.getName())) {
                     Data_Zombie.dataList.remove(data);
@@ -90,7 +87,7 @@ public abstract class MixinEventHandlerDataUpdate {
         }
         for (int k = 0; k < Data_Spider.dataList.size(); k++) {
             Data_Spider data = Data_Spider.dataList.get(k);
-            Entity entity = mc.theWorld.getEntityByID(data.entityID);
+            Entity entity = MC.theWorld.getEntityByID(data.entityID);
             if (entity != null) {
                 if (!data.entityType.equalsIgnoreCase(entity.getName())) {
                     Data_Spider.dataList.remove(data);
