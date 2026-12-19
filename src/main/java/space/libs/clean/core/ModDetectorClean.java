@@ -1,10 +1,13 @@
 package space.libs.clean.core;
 
+import com.oxnull.betterchunkculling.BCCConfig;
 import space.libs.core.ICoreUtils;
 
 public class ModDetectorClean implements ICoreUtils {
 
     public static boolean initialized = false;
+
+    public static boolean BCC;
 
     public static boolean CCC = false;
 
@@ -42,5 +45,16 @@ public class ModDetectorClean implements ICoreUtils {
     @SuppressWarnings("unused")
     public static boolean shouldApplyMixin(String name) {
         return !name.endsWith("EntityLodo");
+    }
+
+    public static double getScale() {
+        if (ModDetectorClean.BCC) {
+            return BCCConfig.verticalStretch;
+        }
+        return 1.0D;
+    }
+
+    public static boolean enableCull() {
+        return ModDetectorClean.BCC && BCCConfig.enableNothiriumCompat;
     }
 }

@@ -41,8 +41,10 @@ public class CompatLibLateMixinPluginClean implements IMixinConfigPlugin {
         }
         if (CompatLibMixinPlugin.SIDE == MixinEnvironment.Side.CLIENT) {
             if (ModDetectorClean.Nothirium) {
+                mixins.add("no.MixinAbstractRenderChunk");
                 mixins.add("no.MixinFogUtil");
             }
+            ModDetectorClean.BCC = Loader.isModLoaded("betterchunkculling");
             if (Loader.isModLoaded("toomanyitems")) {
                 mixins.add("ii.MixinTMIArea");
                 mixins.add("ii.MixinTMIController");

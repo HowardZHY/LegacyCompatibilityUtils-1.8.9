@@ -3,7 +3,6 @@ package space.libs.clean.mixins.mods.no;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraftforge.fml.client.FMLClientHandler;
-import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
@@ -16,7 +15,7 @@ public abstract class MixinFogUtil implements IClientUtils {
 
     private static boolean Fog() {
         EntityRenderer renderer = MC.entityRenderer;
-        return renderer != null && FMLClientHandler.instance().hasOptifine() && (boolean) ReflectionHelper.getPrivateValue(EntityRenderer.class, renderer, "fogStandard");
+        return renderer != null && FMLClientHandler.instance().hasOptifine();
     }
 
     @Dynamic
