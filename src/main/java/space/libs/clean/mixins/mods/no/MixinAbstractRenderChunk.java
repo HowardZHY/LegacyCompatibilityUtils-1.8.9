@@ -18,8 +18,7 @@ package space.libs.clean.mixins.mods.no;
 
 import meldexun.nothirium.util.SectionPos;
 import meldexun.renderlib.util.Frustum;
-import net.minecraft.entity.Entity;
-import net.minecraft.util.math.Vec3d;
+import meldexun.renderlib.util.RenderUtil;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,51 +33,52 @@ public abstract class MixinAbstractRenderChunk implements IClientUtils {
     @Shadow(remap = false)
     public abstract SectionPos getPos();
 
+    @Unique
+    private static Frustum lastFrustum;
+
+    @Unique
+    private static double limit = -1.0D;
+
+    @Unique
+    private static double camX, camY, camZ, scale;
+
+    private static void Refresh(Frustum frustum) {
+        lastFrustum = frustum;
+        limit = -1.0D;
+        if (!ModDetectorClean.enableCull() || frustum != RenderUtil.getFrustum() || MC.theWorld == null) {
+            return;
+        }
+        double d = ModDetectorClean.getScale();
+        if (!Double.isFinite(d) || d <= 0.0D) {
+            return;
+        }
+        camX = RenderUtil.getCameraX();
+        camY = RenderUtil.getCameraY();
+        camZ = RenderUtil.getCameraZ();
+        scale = d;
+        double r = 16.0D * Math.max(1, MC.gameSettings.renderDistanceChunks);
+        limit = r * r + 1.0D;
+    }
+
     @Inject(
-        method = "isFrustumCulled",
+        method = "isFrustumCulled(Lmeldexun/renderlib/util/Frustum;)Z",
         at = @At("HEAD"),
-        cancellable = true
+        cancellable = true,
+        require = 1
     )
     private void cull(Frustum frustum, CallbackInfoReturnable<Boolean> cir) {
-        if (!ModDetectorClean.enableCull()) {
-            return;
+        if (frustum != lastFrustum) {
+            Refresh(frustum);
         }
-        if (MC.theWorld == null) {
-            return;
+        if (limit < 0.0D) {
+            cir.setReturnValue(false);
         }
-        Entity view = MC.getRenderViewEntity();
-        if (view == null) {
-            view = MC.thePlayer;
-        }
-        if (view == null) {
-            return;
-        }
-        Vec3d camera = new Vec3d(view.posX, view.posY, view.posZ);
         SectionPos pos = getPos();
-        int minX = pos.getBlockX();
-        int minY = pos.getBlockY();
-        int minZ = pos.getBlockZ();
-        boolean inside = shouldRenderCenter(minX, minY, minZ, camera.xCoord, camera.yCoord, camera.zCoord, MC.gameSettings.renderDistanceChunks);
-        if (!inside) {
+        double dx = pos.getBlockX() + 8.0D - camX;
+        double dy = (pos.getBlockY() + 8.0D - camY) * scale;
+        double dz = pos.getBlockZ() + 8.0D - camZ;
+        if (dx * dx + dy * dy + dz * dz > limit) {
             cir.setReturnValue(true);
         }
-    }
-
-    private static boolean shouldRenderCenter(
-        int minX, int minY, int minZ, double cameraX, double cameraY, double cameraZ, int renderDistanceChunks
-    ) {
-        double rh = horizontalRadius(renderDistanceChunks);
-        double k = ModDetectorClean.getScale();
-        double dx = (minX + 8.0D) - cameraX;
-        double dy = (minY + 8.0D) - cameraY;
-        double dz = (minZ + 8.0D) - cameraZ;
-        double scaledDy = dy * k;
-        double distanceSquared = (dx * dx) + (scaledDy * scaledDy) + (dz * dz);
-        return distanceSquared <= (rh * rh) + 1.0D;
-    }
-
-    private static double horizontalRadius(int renderDistanceChunks) {
-        int safeRenderDistance = Math.max(1, renderDistanceChunks);
-        return safeRenderDistance * 16.0D;
     }
 }
