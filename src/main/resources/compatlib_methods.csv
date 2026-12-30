@@ -12,6 +12,9 @@ func_178338_a,deserialize
 func_178352_a,deserialize
 # net/minecraft/client/renderer/block/model/ItemTransformVec3f$Deserializer
 func_178359_a,deserialize
+# net/minecraft/client/renderer/entity/RenderMinecart
+func_177081_a,func_180560_a
+func_180561_a,func_180560_a
 # net/minecraft/client/renderer/entity/layers/LayerArmorBase
 func_177195_a,func_177179_a
 # net/minecraft/client/renderer/entity/layers/LayerRenderer
@@ -53,6 +56,8 @@ func_180493_b,func_90011_a
 # net/minecraft/entity/ai/attributes/ServersideAttributeMap
 func_180795_e,func_111151_a
 func_180796_b,func_111152_a
+# net/minecraft/entity/monster/EntityGuardian$GuardianTargetSelector
+func_179915_a,apply
 # net/minecraft/entity/passive/EntityTameable
 func_180492_cm,func_70902_q
 # net/minecraft/network/NettyCompressionEncoder

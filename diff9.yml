@@ -841,7 +841,7 @@ net/minecraft/network/play/client/C14PacketTabComplete:
     #DONE
 net/minecraftforge/fml/common/registry/ExistingSubstitutionException:
   - error: <init>(Ljava/lang/String;Ljava/lang/Object;)V - Method was removed
-
+    #DONE
 net/minecraft/potion/Potion:
   - error: func_180141_c()[Ljava/lang/String; - Method was removed
     #DONE
@@ -1058,7 +1058,7 @@ net/minecraft/client/renderer/entity/RenderGuardian:
 
 net/minecraft/entity/passive/EntityRabbit$AIAvoidEntity:
   - error: <init>(Lnet/minecraft/entity/passive/EntityRabbit;Lcom/google/common/base/Predicate;FDD)V - Method was removed
-
+    #DONE
 net/minecraftforge/client/model/IRetexturableModel:
   - error: Class missing interface net/minecraftforge/client/model/IModelPart
     #DONE
@@ -1408,7 +1408,7 @@ net/minecraftforge/fml/relauncher/ReflectionHelper$UnableToFindClassException:
     #INVALID
 net/minecraft/entity/monster/EntityGuardian$GuardianTargetSelector:
   - error: func_179915_a(Lnet/minecraft/entity/EntityLivingBase;)Z - Method was removed
-
+    #DONE
 net/minecraft/client/renderer/entity/RenderCow:
   - error: func_180572_a(Lnet/minecraft/entity/passive/EntityCow;)Lnet/minecraft/util/ResourceLocation; - Method was removed
 
