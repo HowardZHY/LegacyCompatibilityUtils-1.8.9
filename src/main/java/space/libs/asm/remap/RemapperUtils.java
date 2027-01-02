@@ -3,13 +3,15 @@ package space.libs.asm.remap;
 import org.objectweb.asm.*;
 import space.libs.asm.*;
 
-@SuppressWarnings("unused")
-public class RemapperUtils {
+public class RemapperUtils extends ClassNameList {
 
     public static byte[] transform(String name, String transformedName, byte[] bytes) {
-        if (ClassNameList.StartsWithBlacklist(name) || ClassNameList.ContainsBlacklist(name)) {
+        if (IsMinecraftClass(transformedName)) {
+            return bytes;
+        }
+        if (StartsWithBlacklist(name) || ContainsBlacklist(name)) {
             bytes = transformRemap(bytes, true);
-        } else if (ClassNameList.ShouldNotTransform(name)) {
+        } else if (ShouldNotTransform(name)) {
             return bytes;
         }
         return transformRemap(bytes, false);

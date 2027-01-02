@@ -3,10 +3,10 @@ package space.libs.asm;
 import java.util.Arrays;
 
 @SuppressWarnings("SpellCheckingInspection")
-public class ClassNameList {
+public abstract class ClassNameList {
 
     public static boolean ShouldNotTransform(String name) {
-        return (StartsWith(name) || Contains(name));
+        return (IsMinecraftClass(name) || StartsWith(name) || Contains(name));
     }
 
     public static boolean StartsWith(String name) {
@@ -23,6 +23,10 @@ public class ClassNameList {
 
     public static boolean ContainsBlacklist(String name) {
         return Arrays.stream(ClassNameList.CONTAINS_BLACKLIST).anyMatch(name::startsWith);
+    }
+
+    public static boolean IsMinecraftClass(String name) {
+        return (name != null && name.startsWith("net.minecraft"));
     }
 
     /** Things shouldn't be transformed */
@@ -88,7 +92,7 @@ public class ClassNameList {
             "dev.tr7",
             "eu.the5z",
             "gg.essen",
-            "gnu.trove",
+            "gnu.trov",
             "groovy",
             "io.github.legacymod",
             "io.netty",
@@ -135,8 +139,6 @@ public class ClassNameList {
             "moe.nea",
             "net.ccbluex",
             "net.labymod",
-            "net.minecraft",
-            "net.minecraftforge.fml",
             "org.polyfr",
         };
     }
