@@ -10,14 +10,12 @@
 package space.libs.asm.remap;
 
 import com.google.common.base.*;
-import com.google.common.collect.Iterables;
 import com.google.common.io.*;
 import net.minecraft.launchwrapper.*;
 import net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper;
 import space.libs.core.ICoreUtils;
 
 import java.io.IOException;
-import java.util.List;
 
 public class DefaultRemapper extends RemapperBase implements IClassNameTransformer {
 
@@ -51,29 +49,13 @@ public class DefaultRemapper extends RemapperBase implements IClassNameTransform
         ICoreUtils.EXECUTOR.execute(() -> this.setupRename(methods, false));
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     protected void setupRename(final String file, final boolean flag) {
-        try {
-            CharSource srgSource = Resources.asCharSource(Resources.getResource(file), Charsets.UTF_8);
-            List<String> csvList = srgSource.readLines();
-            Splitter splitter = Splitter.on(CharMatcher.anyOf(",")).omitEmptyStrings().trimResults();
-            for (String line : csvList) {
-                line = line.trim();
-                if (line.isEmpty() || line.startsWith("#")) continue;
-                String[] parts = Iterables.toArray(splitter.split(line), String.class);
-                String from = parts[0];
-                String to = parts[1];
-                if (flag) {
-                    this.fieldRenamesMap.put(from, to);
-                } else {
-                    this.methodRenamesMap.put(from, to);
-                }
-            }
-        } catch (Exception e) {
-            LOGGER.error("An error occurred loading the custom csv data ", e);
+        if (flag) {
+            this.fieldRenamesMap.putAll(CSVProcessor.INSTANCE.readRenames(file));
+        } else {
+            this.methodRenamesMap.putAll(CSVProcessor.INSTANCE.readRenames(file));
         }
     }
-
 
     @Override
     public String remapClassName(String name) {

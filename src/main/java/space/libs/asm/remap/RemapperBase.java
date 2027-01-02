@@ -19,6 +19,7 @@ import org.objectweb.asm.tree.*;
 
 import java.io.*;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 @SuppressWarnings({"unused", "UnstableApiUsage", "CommentedOutCode"})
@@ -86,7 +87,7 @@ public abstract class RemapperBase extends Remapper implements IRemapperDebug {
 
     protected void setupClasses() {
         try {
-            Resources.readLines(mappings, Charsets.UTF_8, new MappingLineProcessor( true, legacy));
+            Resources.readLines(mappings, Charsets.UTF_8, new SRGLineProcessor( true, legacy));
         } catch (Exception e) {
             LOGGER.error("An error occurred loading the custom map data " + mappings, e);
         }
@@ -94,7 +95,7 @@ public abstract class RemapperBase extends Remapper implements IRemapperDebug {
 
     protected void setupMembers() {
         try {
-            Resources.readLines(mappings, Charsets.UTF_8, new MappingLineProcessor(false, legacy));
+            Resources.readLines(mappings, Charsets.UTF_8, new SRGLineProcessor(false, legacy));
         } catch (Exception e) {
             LOGGER.error("An error occurred loading the custom map data " + mappings, e);
         }
@@ -431,13 +432,13 @@ public abstract class RemapperBase extends Remapper implements IRemapperDebug {
         }
     }
 
-    public class MappingLineProcessor implements LineProcessor<Void> {
+    public class SRGLineProcessor implements LineProcessor<Void> {
 
         private final boolean classes;
 
         private final boolean legacy;
 
-        public MappingLineProcessor(final boolean classes, final boolean legacy) {
+        public SRGLineProcessor(final boolean classes, final boolean legacy) {
             this.classes = classes;
             this.legacy = legacy;
         }
@@ -523,6 +524,43 @@ public abstract class RemapperBase extends Remapper implements IRemapperDebug {
         @Override
         public Void getResult() {
             return null;
+        }
+    }
+
+    public static class CSVProcessor {
+
+        public static final CSVProcessor INSTANCE = new CSVProcessor();
+
+        public Map<String, String> readRenames(String file) {
+            Map<String, String> result = new HashMap<>();
+            try (
+                BufferedReader reader = Resources.asCharSource(Resources.getResource(file), StandardCharsets.UTF_8).openBufferedStream()
+            ) {
+                String line;
+                int number = 0;
+                while ((line = reader.readLine()) != null) {
+                    number++;
+                    line = line.trim();
+                    if (line.isEmpty() || line.charAt(0) == '#') {
+                        continue;
+                    }
+                    int comma = line.indexOf(',');
+                    if (comma < 1 || line.indexOf(',', comma + 1) >= 0) {
+                        LOGGER.error(file + ":" + number + " invalid row");
+                        continue;
+                    }
+                    String from = line.substring(0, comma).trim();
+                    String to = line.substring(comma + 1).trim();
+                    if (from.isEmpty() || to.isEmpty()) {
+                        LOGGER.error(file + ":" + number + " empty name");
+                        continue;
+                    }
+                    result.put(from, to);
+                }
+            } catch (IOException e) {
+                LOGGER.error("An error occurred loading the custom csv data ", e);
+            }
+            return result;
         }
     }
 }
